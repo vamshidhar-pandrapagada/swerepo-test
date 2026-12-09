@@ -49,7 +49,7 @@ jobs:
           version: "0.9.28"
           python-version: ${{ matrix.python }}
       - run: uv sync --locked
-      - run: uv run pytest
+      - run: uv run pytest --ignore=services/cron-service
 
   # macOS minutes cost about ten times more on private repositories: pushes only (spec §6.2).
   test-macos:
@@ -65,7 +65,7 @@ jobs:
           version: "0.9.28"
           python-version: "3.14"
       - run: uv sync --locked
-      - run: uv run pytest
+      - run: uv run pytest --ignore=services/cron-service
 
   # A static security audit of every workflow in .github/workflows/.
   workflow-audit:
@@ -297,12 +297,55 @@ jobs:
           echo "(gh pr edit $NUMBER --add-reviewer @copilot, or the Reviewers box), then re-run this job."
           exit 1
 
+  # The Go project in services/cron-service (spec §11).
+  lint-services-cron-service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: services/cron-service
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version-file: services/cron-service/go.mod
+          cache: false
+      - name: gofmt
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            printf 'Not gofmt-formatted:\n%s\n' "$unformatted"
+            exit 1
+          fi
+      - uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a  # v9.3.0
+        with:
+          version: v2.15.0
+          working-directory: services/cron-service
+
+  test-services-cron-service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services/cron-service
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version-file: services/cron-service/go.mod
+          cache: false
+      - run: go test ./...
+
   # The one check a ruleset requires. Every job must succeed, except one skipped by design, which must be
   # skipped: the macOS jobs (listed by name in the step, never by prefix) off pushes, governance and copilot-review
   # off pull requests, dependency-review off pull requests to public repositories. A failed, cancelled or unexpectedly skipped job fails it.
   ci-ok:
     if: always()
-    needs: [lint, test, test-macos, workflow-audit, seamspec, dependency-review, copilot-review]
+    needs: [lint, test, test-macos, workflow-audit, seamspec, dependency-review, copilot-review, lint-services-cron-service, test-services-cron-service]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

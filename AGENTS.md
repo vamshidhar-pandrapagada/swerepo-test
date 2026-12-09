@@ -5,23 +5,24 @@
 
 These rules apply to every agent and every person working on swerepo-test (the SWERepo standard).
 
-1. Start by reading `docs/PROGRESS.md` and the latest entries in `docs/progress/` (or run `swerepo progress`).
+1. Start by reading `docs/PROGRESS.md` and the latest entries in `docs/progress/` (or run `swerepo progress`). Working in a listed service, also read its own progress, its spec and its ADR index (`swerepo progress --scope <service>` shows its progress and where it is).
 2. Never push to the default branch: one branch and one pull request per piece of work.
-3. Add one progress entry in `docs/progress/` in the same pull request as the work: `swerepo progress new "Title"` writes `YYYYMMDD-<slug>.md` with the branch filled in. Only trivial changes skip it, with the commit trailer `Progress: none`.
-4. Any change to the design, the process (CI workflows included) or the runtime dependencies gets an ADR in `docs/adr/` (`swerepo adr new "Title"`).
+3. Add one progress entry in `docs/progress/` in the same pull request as the work: `swerepo progress new "Title"` writes `YYYYMMDD-<slug>.md` with the branch filled in. Only trivial changes skip it, with the commit trailer `Progress: none`. A change that stays inside one listed service adds its entry in that service's own progress folder (`docs/progress/`, or `progress/` beside its own `PROGRESS.md`; `swerepo progress --scope <service>` says which); one that crosses services adds it here.
+4. Any change to the design, the process (CI workflows included) or the runtime dependencies gets an ADR in `docs/adr/` (`swerepo adr new "Title"`). In a listed service, a decision that stays inside it goes in that service's own ADR folder (`swerepo adr new --scope <service> "Title"`); one that crosses services stays here.
 5. Run the full test suite before saying tests pass, even for docs-only changes.
 6. Before committing: no personal emails, home-folder paths, keys or passwords in the change.
 7. Answer every review thread before asking for a merge: fix it and reply with the commit, or reply why not. `swerepo threads <pr>` lists the open ones.
 8. Never publish a package, approve a deployment or merge without the person's explicit go-ahead.
 9. When a test fails, fix the code; never weaken the test. With SeamSpec, never edit a locked rule's test: request a supersede.
-10. A change to behaviour, CLI flags, APIs or configuration updates `SPEC.md` in the same pull request (`update-spec.md`).
+10. A change to behaviour, CLI flags, APIs or configuration updates `SPEC.md` in the same pull request (`update-spec.md`). A change inside one listed service updates that service's own spec; one that crosses services, or changes a contract between them, updates `SPEC.md`.
 11. After adding, moving or removing a project (a `pyproject.toml`, `Cargo.toml`, `go.mod` or `package.json`) or a folder of services, run `swerepo check` and follow its Next. When it says to run `swerepo init` or `swerepo update`, tell the person.
 
 ## Commands
 
 - Install: `uv sync`
-- Test: `uv run pytest`
+- Test: `uv run pytest --ignore=services/cron-service`
 - Lint: `uv run ruff check .` and `uv run ruff format --check .`
+- In `services/cron-service`: `(cd services/cron-service && go mod download)`, `(cd services/cron-service && go test ./...)`, `(cd services/cron-service && gofmt -l .)` and `(cd services/cron-service && golangci-lint run)`
 - Check the standard: `swerepo check`
 
 ## Runbooks

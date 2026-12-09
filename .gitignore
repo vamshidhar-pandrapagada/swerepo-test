@@ -12,6 +12,10 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 .venv/
+# Rust's build folder and Go's test binaries and coverage, for a repository with Rust or Go (ADR-20261208-4d3b)
+target/
+*.test
+coverage.out
 # swerepo:end
 
 # SeamSpec: machine-local state and caches
