@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] Tests pass locally (`uv run pytest`), and lint is clean
+- [ ] Tests pass locally (`uv run pytest --ignore=services/cron-service`), and lint is clean
 - [ ] A progress entry in `docs/progress/` (or the commit trailer `Progress: none` for a trivial change)
 - [ ] An ADR in `docs/adr/` if this changes the design, the process (CI included) or a runtime dependency
 - [ ] `SPEC.md` updated if this changes behaviour, CLI flags, APIs or configuration

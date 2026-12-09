@@ -1,0 +1,11 @@
+# 2026-12-08 · Add the cron-service service
+
+**Branch:** `add-service-cron-service`
+
+## Done
+
+<!-- What this pull request did, one line each: the change, the ADRs it records, the rules it locks. -->
+
+## Next
+
+<!-- What comes after it, or "Nothing." -->
