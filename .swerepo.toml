@@ -1,0 +1,138 @@
+# Written by SWERepo (SWEREPO-SPEC §9). Commit this file. Settings may be edited; fingerprints may not.
+standard = 1
+swerepo = "0.5.0.dev0"
+components = ["docs", "agents", "ci", "security", "github", "seamspec"]
+mode = "solo"
+
+[values]
+project = "swerepo-test"
+adr_dir = "docs/adr"
+progress_dir = "docs/progress"
+commands = "- Install: `uv sync`\n- Test: `uv run pytest`\n- Lint: `uv run ruff check .` and `uv run ruff format --check .`\n- Check the standard: `swerepo check`"
+test_inline = "`uv run pytest`, `uv run ruff check .` and `uv run ruff format --check .`"
+default_branch = "main"
+python = ["3.12", "3.13", "3.14"]
+ci_install = "uv sync --locked"
+lint = "ruff"
+governance_command = ""
+ci_copilot_review = "true"
+code_owner = "none"
+
+[agents]
+hosts = ["claude", "cursor", "vscode", "antigravity", "gemini"]
+
+[tools]
+seamspec = "0.1.3"
+
+[github]
+copilot_review = true
+copilot_review_on_push = false
+
+[pr]
+enforce = true
+
+[files."docs/adr/README.md"]
+template = "docs/adr-readme@1"
+rendered = "f3813bd9f0a2faca7aab367a2453d93b8f2bfb761dc876d530c7bbca7514d636"
+written = "f3813bd9f0a2faca7aab367a2453d93b8f2bfb761dc876d530c7bbca7514d636"
+inputs = {project = "swerepo-test"}
+
+[files."docs/adr/TEMPLATE.md"]
+template = "docs/adr-template@1"
+rendered = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+written = "66ad9d0712fb8ddac03d84adeec60b5ff77427c0e35fd3621beca8f9573730be"
+inputs = {}
+
+[files."docs/agents/prepare-pr.md"]
+template = "agents/prepare-pr@7"
+rendered = "cec4102506383e5f4647b835a153d658a6129b4fd1e3b0e5fe2084eedc8554d7"
+written = "cec4102506383e5f4647b835a153d658a6129b4fd1e3b0e5fe2084eedc8554d7"
+inputs = {changelog_where = "", pr_base = "<default branch>", pr_branch = "never on the default branch", progress_dir = "docs/progress", progress_where = "", spec = "SPEC.md", test_inline = "`uv run pytest`, `uv run ruff check .` and `uv run ruff format --check .`"}
+
+[files."docs/agents/address-review.md"]
+template = "agents/address-review@3"
+rendered = "07402575a2743ac8d57f532803d38c1e601143c5bf56c7c093bd76bccac9dbf3"
+written = "07402575a2743ac8d57f532803d38c1e601143c5bf56c7c093bd76bccac9dbf3"
+inputs = {}
+
+[files."docs/agents/record-adr.md"]
+template = "agents/record-adr@2"
+rendered = "ad040e9fa0090b65580cb4ef8eb115bc0b4ccd1b6e340bb5b319c5ab5ec537ed"
+written = "ad040e9fa0090b65580cb4ef8eb115bc0b4ccd1b6e340bb5b319c5ab5ec537ed"
+inputs = {adr_dir = "docs/adr", adr_where = ""}
+
+[files."docs/agents/update-spec.md"]
+template = "agents/update-spec@2"
+rendered = "b1a52008dcb344aa8c3ccd81df17418fad772a1ac94ddc2d40f4390bc784c72a"
+written = "b1a52008dcb344aa8c3ccd81df17418fad772a1ac94ddc2d40f4390bc784c72a"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", project = "swerepo-test", spec = "SPEC.md", spec_where = ""}
+
+[files.".github/workflows/swerepo-ci.yml"]
+template = "ci/workflow@5"
+rendered = "5587133cb2a32411613a8c99a7898343d7a07df838bb44b617ea280e27fc7a01"
+written = "5587133cb2a32411613a8c99a7898343d7a07df838bb44b617ea280e27fc7a01"
+inputs = {copilot_review = "true", default_branch = "main", install = "uv sync --locked", lint = "ruff", linters = "", projects = "[]", python = "3.12,3.13,3.14", seamspec = "0.1.3", swerepo = ""}
+
+[files.".github/swerepo/ruleset.json"]
+template = "github/ruleset@3"
+rendered = "8fc336a9bf569e6ed67a601b675cfac74d3fedd7d7b38fe9d06e3252b289c0a1"
+written = "8fc336a9bf569e6ed67a601b675cfac74d3fedd7d7b38fe9d06e3252b289c0a1"
+inputs = {code_owner = "", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
+
+[files.".github/swerepo/repo-settings.json"]
+template = "github/repo-settings@2"
+rendered = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
+written = "e6157b3d8edfb83bd5ab53d25e0d0ea01f3dcff9e08e32432a1dcbd6dac35f5e"
+inputs = {code_owner = "", copilot_review = "true", delete_branch_on_merge = "false", extra_checks = "[]", merge_methods = "squash", merge_refs = "[]", mode = "solo", review_on_push = "false", squash_refs = "[\"~DEFAULT_BRANCH\"]"}
+
+[files.".github/copilot-instructions.md"]
+template = "github/copilot-instructions@2"
+rendered = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
+written = "1ff3a3d3195969d5e4cc007f1a7999c99e75b5324dfb8c39b8bc25f0ce5bf809"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md"}
+
+[files.".github/dependabot.yml"]
+template = "github/dependabot@2"
+rendered = "0c9ff18c3efc15ec8a4e1f200b518296d2826e9b3058899925073d04bb7b8a7e"
+written = "0c9ff18c3efc15ec8a4e1f200b518296d2826e9b3058899925073d04bb7b8a7e"
+inputs = {python_ecosystem = "uv"}
+
+[files.".github/pull_request_template.md"]
+template = "github/pr-template@2"
+rendered = "f76831a9c98e3b905fc48e775d0bcbb082cbc5b2f978f7afd25bebbf240efc01"
+written = "f76831a9c98e3b905fc48e775d0bcbb082cbc5b2f978f7afd25bebbf240efc01"
+inputs = {adr_dir = "docs/adr", progress_dir = "docs/progress", spec = "SPEC.md", test_command = "uv run pytest"}
+
+[blocks."AGENTS.md"]
+template = "agents/block@6"
+rendered = "3c9365bb6198fcc8fec92e9ea4ede4a23ac2d9e5068fdc6c5b6cbd2b3d4273b7"
+written = "3c9365bb6198fcc8fec92e9ea4ede4a23ac2d9e5068fdc6c5b6cbd2b3d4273b7"
+inputs = {adr_dir = "docs/adr", adr_where = "", branch_rule = "Never push to the default branch: one branch and one pull request per piece of work.", changelog_where = "", commands = "- Install: `uv sync`\n- Test: `uv run pytest`\n- Lint: `uv run ruff check .` and `uv run ruff format --check .`\n- Check the standard: `swerepo check`", progress_dir = "docs/progress", progress_where = "", project = "swerepo-test", read_where = "", spec = "SPEC.md", spec_where = ""}
+
+[blocks."CLAUDE.md"]
+template = "agents/claude@1"
+rendered = "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+written = "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+inputs = {}
+
+[blocks."GEMINI.md"]
+template = "agents/gemini@1"
+rendered = "43dca72e73e2b799d5a93075eef031b4279518e5d6336627e6d3fd95d35eabf1"
+written = "43dca72e73e2b799d5a93075eef031b4279518e5d6336627e6d3fd95d35eabf1"
+inputs = {}
+
+[blocks."pyproject.toml"]
+template = "ci/pyproject@1"
+rendered = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+written = "c7404ca204fa3d5abb2a783ba6aff06d036133f379562cfba1eac97381fa6efb"
+inputs = {pytest = "true", ruff = "true", ruff_line_length = ""}
+
+[blocks.".gitignore"]
+template = "security/gitignore@2"
+rendered = "0322b81864cd78e3752ac852f5f326a2c6adff7bd8600df1ea485777c07f7461"
+written = "0322b81864cd78e3752ac852f5f326a2c6adff7bd8600df1ea485777c07f7461"
+inputs = {}
+
+[seamspec]
+hosts = ["cursor", "vscode", "antigravity"]
+initialised = "0.1.3"

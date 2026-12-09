@@ -1,0 +1,39 @@
+{
+  "schema_version": "1",
+  "id": "inv_15c5e583",
+  "title": "CI still runs the tests, and ci-ok still needs them",
+  "assertion": "In .github/workflows/swerepo-ci.yml, a test job when the root holds a project (a Python project CI installs, a Go module, or a Cargo package or workspace with a member that isn't listed) or nothing is listed, and a test-<project> job for every folder in .swerepo.toml's [projects] listed, each runs its project's test runner, read from the project's files first and its recorded stack second: pytest through its package manager (uv run [options] pytest, uv run --no-project python -m pytest, uvx poetry@<version> run pytest), go test, or cargo test, as a command of its own at the top of its step's script, is not switched off (if: false) and not allowed to fail (continue-on-error: true) at job or step level, and isn't masked (||, ;, a pipe, &, --version, --help, pytest's --collect-only, Go's -c, -n and -list, Cargo's --no-run, --list and --ignored, && unless it is the script's last command). ci-ok's needs names each of them, and ci-ok still fails when one fails: it runs if: always(), isn't allowed to fail, and has a step that reads the jobs' results (NEEDS: ${{ toJSON(needs) }}) into a variable and then runs `if [ -n \"$var\" ]; then` with a non-zero `exit` before any other. Both steps stop at their first failing command: GitHub's own bash or sh, no set +e, and no exit before them.",
+  "scope": {
+    "paths": [
+      ".github/workflows/swerepo-ci.yml",
+      ".swerepo.toml",
+      "pyproject.toml",
+      "requirements.txt",
+      "setup.py",
+      "poetry.lock",
+      "go.mod",
+      "Cargo.toml"
+    ],
+    "tags": []
+  },
+  "status": "LOCKED",
+  "origin": {
+    "type": "manual",
+    "text": "SWERepo's hygiene rule pack (spec §6.8, ADR-20261124-cd64): seamspec/hygiene-ci-tests@3.",
+    "ref": "swerepo:hygiene/ci-tests@3"
+  },
+  "verification": {
+    "runner": "pytest",
+    "harness_path": ".seamspec/tests/test_inv_15c5e583.py",
+    "harness_sha256": "2344842d5772d8101d3a5eec72da79ba268106608b23ff873626f3a0b08c9964",
+    "assertion_sha256": "f242f0e070c65ab001b30f74074c37118e404d90a958c4207d17c82577633f72"
+  },
+  "adr_id": null,
+  "created_at": "2026-12-09T06:37:03.678132Z",
+  "approved_at": "2026-12-09T06:37:27.131863Z",
+  "approved_by": "Vamshidhar Pandrapagada <25401978+vamshidhar-pandrapagada@users.noreply.github.com>",
+  "superseded_by": null,
+  "status_reason": null,
+  "decided_via": "terminal",
+  "critical": false
+}
