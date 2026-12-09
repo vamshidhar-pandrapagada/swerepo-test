@@ -4,20 +4,22 @@ What services/cron-service does and is for. Decisions and the reasons behind the
 
 ## Purpose
 
-(One or two sentences: the problem services/cron-service solves.)
+To run swerepo-test's scheduled jobs on their own, apart from the Python project at the root (ADR-20261208-4de5). Today it is a starting scaffold: it schedules nothing yet.
 
 ## Who it's for
 
-(The people or systems that use it, and what they need from it.)
+The people and agents building swerepo-test, who need jobs to run on a schedule.
 
 ## Behaviours
 
-(What it does, one short item per behaviour, in words a user would recognise. Add to this as the project grows; on an existing codebase, start with the part a change touches.)
+- Run with `go run .` (or its built binary), it prints `Hello from cron-service!` and exits with status 0. It takes no flags or configuration.
 
 ## Out of scope
 
-(What it deliberately doesn't do.)
+- Scheduling and running jobs: not built yet.
 
 ## Open questions
 
-(Decisions not made yet. Settle each one in an ADR, then update this file.)
+- Which jobs it runs, and how often.
+- How it is scheduled: its own timer as a long-running process, the system's cron, or a platform's scheduled jobs.
+- How it is deployed and configured.
